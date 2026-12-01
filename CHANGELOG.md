@@ -1,3 +1,9 @@
+## [1.10.2](https://github.com/nodejs/nodejs-dist-indexer/compare/v1.10.1...v1.10.2) (2026-12-01)
+
+### Trivial Changes
+
+* **deps:** bump the npm-minor-patch group across 1 directory with 2 updates ([#119](https://github.com/nodejs/nodejs-dist-indexer/issues/119)) ([99b8efb](https://github.com/nodejs/nodejs-dist-indexer/commit/99b8efb092d871d76fe91e282392faabdc3c6abe))
+
 ## [1.10.1](https://github.com/nodejs/nodejs-dist-indexer/compare/v1.10.0...v1.10.1) (2026-12-01)
 
 ### Trivial Changes
