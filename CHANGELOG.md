@@ -1,3 +1,9 @@
+## [1.10.1](https://github.com/nodejs/nodejs-dist-indexer/compare/v1.10.0...v1.10.1) (2026-12-01)
+
+### Trivial Changes
+
+* **deps-dev:** bump semantic-release from 25.0.9 to 26.0.1 ([#120](https://github.com/nodejs/nodejs-dist-indexer/issues/120)) ([94634e3](https://github.com/nodejs/nodejs-dist-indexer/commit/94634e31ae6981c58136571e22f8660ea497d770))
+
 ## [1.10.0](https://github.com/nodejs/nodejs-dist-indexer/compare/v1.9.6...v1.10.0) (2026-11-20)
 
 ### Features
