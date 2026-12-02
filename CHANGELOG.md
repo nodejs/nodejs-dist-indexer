@@ -1,3 +1,9 @@
+## [1.10.3](https://github.com/nodejs/nodejs-dist-indexer/compare/v1.10.2...v1.10.3) (2026-12-02)
+
+### Trivial Changes
+
+* **deps-dev:** bump cross-spawn from 7.0.6 to 7.1.2 ([#121](https://github.com/nodejs/nodejs-dist-indexer/issues/121)) ([bfaa7f2](https://github.com/nodejs/nodejs-dist-indexer/commit/bfaa7f21b369eb61341659c546223c4d8b43509f))
+
 ## [1.10.2](https://github.com/nodejs/nodejs-dist-indexer/compare/v1.10.1...v1.10.2) (2026-12-01)
 
 ### Trivial Changes
