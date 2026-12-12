@@ -34,6 +34,7 @@ const sslVersionUrl = [
   `${githubContentUrl}/deps/openssl/openssl/Makefile`
 ]
 const zlibVersionUrl = `${githubContentUrl}/deps/zlib/zlib.h`
+const sqliteVersionUrl = `${githubContentUrl}/deps/sqlite/sqlite3.h`
 const modVersionUrl = [
   `${githubContentUrl}/src/node_version.h`,
   `${githubContentUrl}/src/node.h`
@@ -318,6 +319,30 @@ function fetchZlibVersion (gitref, callback) {
   })
 }
 
+// deps/sqlite first appears in v22.4.0, so skip the request for earlier releases.
+// A nightly ref is a commit, so its version is unknown: a build without
+// deps/sqlite is cached as false, and reported as no version.
+const preSqliteRe = /^node\/v(?:\d|1\d|2[01]|22\.[0-3])\./
+
+function fetchSqliteVersion (gitref, callback) {
+  let version = cacheGet(gitref, 'sqlite')
+  if (version || version === false || preSqliteRe.test(gitref)) {
+    return setImmediate(callback.bind(null, null, version || undefined))
+  }
+
+  fetch(sqliteVersionUrl, gitref, (err, rawData) => {
+    if (err) {
+      return callback(err)
+    }
+
+    const m = rawData.match(/^#define SQLITE_VERSION\s+"(.+)"$/m)
+    version = m && m[1]
+    cachePut(gitref, 'sqlite', version || false)
+
+    callback(null, version || undefined)
+  })
+}
+
 function fetchModVersion (gitref, callback) {
   let version = cacheGet(gitref, 'mod')
   if (version || (/\/v0\.1\.\d+$/).test(gitref)) {
@@ -454,6 +479,7 @@ function inspectDir (dir, callback) {
   let uvVersion
   let sslVersion
   let zlibVersion
+  let sqliteVersion
   let modVersion
   let ltsVersion
   let securityRelease
@@ -489,7 +515,8 @@ function inspectDir (dir, callback) {
       openssl: sslVersion,
       modules: modVersion,
       lts: ltsVersion,
-      security: securityRelease
+      security: securityRelease,
+      sqlite: sqliteVersion
     })
   }
 
@@ -501,7 +528,7 @@ function inspectDir (dir, callback) {
 
     files = _files
 
-    const done = after(9, afterAll)
+    const done = after(10, afterAll)
 
     dirDate(dir, (err, _date) => {
       if (err) {
@@ -557,6 +584,15 @@ function inspectDir (dir, callback) {
       done()
     })
 
+    fetchSqliteVersion(gitref, (err, version) => {
+      if (err) {
+        console.error(err)
+        console.error('(ignoring error fetching SQLite version for %s)', gitref)
+      }
+      sqliteVersion = version
+      done()
+    })
+
     fetchModVersion(gitref, (err, version) => {
       if (err) {
         console.error(err)
@@ -606,7 +642,7 @@ map(fs.readdirSync(argv.dist).sort().reverse(), inspectDir, (err, dirs) => {
   }
 
   jsonOut.write('[\n')
-  tabWrite('version', 'date', 'files', 'npm', 'v8', 'uv', 'zlib', 'openssl', 'modules', 'lts', 'security')
+  tabWrite('version', 'date', 'files', 'npm', 'v8', 'uv', 'zlib', 'openssl', 'modules', 'lts', 'security', 'sqlite')
 
   dirs.forEach((dir, i) => {
     jsonOut.write(JSON.stringify(dir) + (i !== dirs.length - 1 ? ',\n' : '\n'))
@@ -621,7 +657,8 @@ map(fs.readdirSync(argv.dist).sort().reverse(), inspectDir, (err, dirs) => {
       dir.openssl,
       dir.modules,
       dir.lts,
-      dir.security
+      dir.security,
+      dir.sqlite
     )
   })
 
