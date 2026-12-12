@@ -24,6 +24,7 @@ For the purpose of cataloguing files within each versioned subdirectory, nodejs-
   - libuv
   - zlib
   - OpenSSL
+  - SQLite (from Node.js 22.4.0)
 * Determine the `NODE_MODULES_VERSION` for compiled add-on compatibility
 * Determine whether the version is an LTS or not
 
