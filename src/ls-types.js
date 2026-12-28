@@ -1,60 +1,40 @@
 #!/usr/bin/env node
 
-const fs = require('node:fs')
+const fs = require('node:fs/promises')
 const transformFilename = require('./transform-filename')
 
-function lsTypes (dir, dones, callback) {
-  if (typeof dones === 'function') {
-    callback = dones
-    dones = false
+async function lsTypes (dir, dones) {
+  const files = await fs.readdir(dir)
+  const types = []
+  for (const file of files) {
+    if (dones && !file.endsWith('.done')) continue
+    const type = transformFilename(dones ? file.slice(0, -5) : file)
+    if (type) types.push(type)
   }
-
-  fs.readdir(dir, (err, files) => {
-    if (err) {
-      return callback(err)
-    }
-
-    if (dones) {
-      files = files.map((f) => {
-        if (/\.done$/.test(f)) {
-          return f.replace(/\.done$/, '')
-        }
-        return false
-      }).filter(Boolean)
-    }
-
-    files = files.map(transformFilename)
-      .filter(Boolean)
-      .sort()
-
-    callback(null, files)
-  })
+  return types.sort()
 }
 
-if (require.main === module) {
+async function main () {
   const dones = process.argv[2] === '-d'
   const dirs = process.argv.slice(dones ? 3 : 2)
 
-  const ls = () => {
-    const dir = dirs.shift()
-    if (!dir) {
-      return
+  for (const dir of dirs) {
+    let stat
+    try {
+      stat = await fs.stat(dir)
+    } catch {
+      continue
     }
+    if (!stat.isDirectory()) continue
 
-    fs.stat(dir, (err, stat) => {
-      if (err || !stat.isDirectory()) {
-        return ls()
-      }
-
-      lsTypes(dir, dones, (err, files) => {
-        if (err) {
-          throw err
-        }
-
-        files.length && console.log('%s: %s', dir, files.join(' '))
-        ls()
-      })
-    })
+    const files = await lsTypes(dir, dones)
+    if (files.length) console.log('%s: %s', dir, files.join(' '))
   }
-  ls()
+}
+
+if (require.main === module) {
+  main().catch(err => {
+    console.error(err)
+    process.exitCode = 1
+  })
 }
