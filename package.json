@@ -10,8 +10,6 @@
     "url": "https://github.com/nodejs/nodejs-dist-indexer.git"
   },
   "dependencies": {
-    "after": "^0.8.2",
-    "map-async": "^0.1.1",
     "minimist": "^1.2.8",
     "semver": "^7.5.4"
   },
