@@ -139,6 +139,10 @@ const tests = [
   { file: 'node-v14.13.0-linux-x64-usdt.tar.xz' },
   { file: 'node-v14.13.0-linux-x64-debug.tar.gz', type: 'linux-x64-debug' },
   { file: 'node-v14.13.0-linux-x64-debug.tar.xz' },
+  { file: 'node-v26.15.0-openharmony-arm64.tar.gz', type: 'openharmony-arm64' },
+  { file: 'node-v26.15.0-openharmony-arm64.tar.xz' },
+  { file: 'node-v26.15.0-openharmony-x64.tar.gz', type: 'openharmony-x64' },
+  { file: 'node-v26.15.0-openharmony-x64.tar.xz' },
   { file: 'node-v14.13.0-win-arm64.zip', type: 'win-arm64-zip' },
   { file: 'node-v14.13.0-win-arm64.7z', type: 'win-arm64-7z' }
 ]

@@ -44,6 +44,8 @@ const types = {
   'linux-x64-pointer-compression': 'linux-x64-pointer-compression',
   'linux-x64-usdt': 'linux-x64-usdt',
   'linux-x64-debug': 'linux-x64-debug',
+  'openharmony-arm64': 'openharmony-arm64',
+  'openharmony-x64': 'openharmony-x64',
   'win-arm64.7z': 'win-arm64-7z',
   'win-arm64.zip': 'win-arm64-zip'
 }
