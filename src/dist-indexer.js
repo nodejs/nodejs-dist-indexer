@@ -11,6 +11,7 @@ const semver = require('semver')
 
 const transformFilename = require('./transform-filename')
 const decodeRef = require('./decode-ref')
+const fetchGitHub = require('./fetch-github')
 const isSecurityRelease = require('./is-security-release')
 
 const versionCachePath = path.join(process.env.HOME, '.dist-indexer-version-cache')
@@ -40,11 +41,6 @@ const modVersionUrl = [
 ]
 const ltsVersionUrl = `${githubContentUrl}/src/node_version.h`
 const isSecurityUrl = 'https://github.com/nodejs/{repo}/commits/{gitref}.atom'
-const githubOptions = {
-  headers: {
-    accept: 'text/plain,application/vnd.github.v3.raw'
-  }
-}
 
 if (typeof argv.dist !== 'string') {
   throw new Error('Missing --dist <directory> argument')
@@ -92,18 +88,7 @@ function fetch (url, gitref, callback) {
     .replace('{repo}', repo) +
            `?rev=${refparts[1]}`
 
-  ;(async () => {
-    const response = await globalThis.fetch(url, githubOptions)
-    if (response.status === 404) {
-      // a missing file is not fatal: callers fall back to the next URL
-      await response.body?.cancel()
-      return ''
-    }
-    if (!response.ok) {
-      throw new Error(`Fetch call got a response with status code ${response.status}`, { cause: response })
-    }
-    return response.text()
-  })().then(r => callback(null, r), callback)
+  fetchGitHub(url).then(r => callback(null, r), callback)
 }
 
 function fetchNpmVersion (gitref, callback) {
