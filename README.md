@@ -47,6 +47,8 @@ OS / architecture / packaging specifiers used in the listings include:
 * **linux-x86**: normally .tar.gz and .tar.xz
 * **linux-arm64-musl**: normally .tar.gz and .tar.xz
 * **linux-arm64-pointer-compression**: normally .tar.gz and .tar.xz
+* **openharmony-arm64**: normally .tar.gz and .tar.xz
+* **openharmony-x64**: normally .tar.gz and .tar.xz
 * **osx-arm64-tar**: normally .tar.gz and .tar.xz
 * **osx-x64-pkg**: OSX .pkg installer (64-bit only since io.js v1)
 * **osx-x64-tar**: normally .tar.gz and .tar.xz
