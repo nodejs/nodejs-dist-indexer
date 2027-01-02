@@ -1,3 +1,9 @@
+## [1.10.4](https://github.com/nodejs/nodejs-dist-indexer/compare/v1.10.3...v1.10.4) (2027-01-02)
+
+### Trivial Changes
+
+* **deps:** bump actions/setup-node ([#128](https://github.com/nodejs/nodejs-dist-indexer/issues/128)) ([77dc410](https://github.com/nodejs/nodejs-dist-indexer/commit/77dc410e54ac79a783f4ac6fa874262f3355b516))
+
 ## [1.10.3](https://github.com/nodejs/nodejs-dist-indexer/compare/v1.10.2...v1.10.3) (2026-12-02)
 
 ### Trivial Changes
