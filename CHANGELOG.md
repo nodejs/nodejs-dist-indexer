@@ -1,3 +1,9 @@
+## [1.10.5](https://github.com/nodejs/nodejs-dist-indexer/compare/v1.10.4...v1.10.5) (2027-01-02)
+
+### Trivial Changes
+
+* **deps-dev:** bump js-yaml from 4.3.2 to 4.4.1 ([#129](https://github.com/nodejs/nodejs-dist-indexer/issues/129)) ([323c5fc](https://github.com/nodejs/nodejs-dist-indexer/commit/323c5fc2918202c6aefc4273305d1ce0d35a8655))
+
 ## [1.10.4](https://github.com/nodejs/nodejs-dist-indexer/compare/v1.10.3...v1.10.4) (2027-01-02)
 
 ### Trivial Changes
